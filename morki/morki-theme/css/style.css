@@ -1,0 +1,131 @@
+/* ==========================================================================
+   MORKI ELECTRONICS - Static Theme Stylesheet
+   ========================================================================== */
+
+/* 1. Typography Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* 2. Theme Custom Root Variables */
+:root {
+  --radius: 0.75rem;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Primary Hues */
+  --primary-color: #f35520;
+  --navy-color: #1b1b2f;
+  --navy-soft: #24243e;
+  --navy-foreground: #e2e2e9;
+  
+  /* System Status Colors */
+  --color-success: #16a34a;
+  
+  /* Borders and Inputs */
+  --border-color: #ececef;
+}
+
+/* 3. Base Styles & Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--navy-color);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3c3c7;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a5;
+}
+
+/* 4. Core Micro-Animations & Dynamic Utility Classes */
+
+/* Hover effects for product showcase cards */
+.product-card {
+  transition: var(--transition-smooth);
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -12px rgba(27, 27, 47, 0.15);
+}
+
+/* Hover effects for main category links */
+.category-card {
+  transition: var(--transition-smooth);
+}
+.category-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* Sidebar category items inside the Hero section */
+.sidebar-item {
+  transition: var(--transition-smooth);
+}
+.sidebar-item:hover {
+  background: var(--primary-color) !important;
+  color: #ffffff !important;
+  padding-left: 1.50rem !important;
+}
+.sidebar-item:hover svg {
+  color: #ffffff !important;
+}
+
+/* Fade-in keyframe animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive Sticky Header States */
+.header-scrolled {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 20px -4px rgba(27, 27, 47, 0.08) !important;
+  border-bottom: 1px solid rgba(27, 27, 47, 0.05) !important;
+}
+
+/* Mobile Side Navigation Slider Drawer */
+.mobile-drawer {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-drawer.active {
+  transform: translateX(0) !important;
+}
+
+/* Banner Gradients */
+.gradient-hero-overlay {
+  background: linear-gradient(to right, rgba(27, 27, 47, 0.95) 0%, rgba(27, 27, 47, 0.8) 50%, rgba(27, 27, 47, 0.2) 100%);
+}
+
+.gradient-promo-overlay {
+  background: linear-gradient(to right, rgba(27, 27, 47, 0.98) 0%, rgba(27, 27, 47, 0.8) 60%, rgba(27, 27, 47, 0.3) 100%);
+}
